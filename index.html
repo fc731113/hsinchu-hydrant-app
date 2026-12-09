@@ -1211,12 +1211,30 @@
     const stripped = qKeys.compactKey.startsWith(dist) ? qKeys.compactKey.slice(dist.length) : qKeys.compactKey;
     const m = stripped.match(/^(.+?)(?:(\d+)巷)?(?:(\d+)弄)?(\d+)(?:之\d+)?號?$/);
     if (m) {
-      const roadQ = m[1];
+      let roadQ = m[1];
       const laneQ = m[2] ? `${m[2]}巷` : null;
       const alleyQ = m[3] ? `${m[3]}弄` : null;
       const targetNum = parseInt(m[4], 10);
+      let villageHint = '';
 
       let pool = indexedList.filter((e) => !e.isFloor && (e.roadFuzzy === roadQ || e.roadFuzzy.includes(roadQ)));
+      if (pool.length === 0) {
+        const fullNoDist = qKeys.fullKey.startsWith(dist) ? qKeys.fullKey.slice(dist.length) : qKeys.fullKey;
+        const vm = fullNoDist.match(/^([^路街巷弄號段0-9]{1,4}[村里])(?:[0-9]+鄰)?(.+?)(?:(\d+)巷)?(?:(\d+)弄)?(\d+)(?:之\d+)?號?$/);
+        if (vm) {
+          const restRoad = vm[2].replace(/里/g, '');
+          const isUnitOnly = /^(?:[一二三四五六七八九十0-9]*[路街段]|大道)$/.test(restRoad);
+          if (restRoad.length >= 2 && !isUnitOnly) {
+            villageHint = vm[1];
+            roadQ = restRoad;
+            pool = indexedList.filter((e) => !e.isFloor && (e.roadFuzzy === roadQ || e.roadFuzzy.includes(roadQ)));
+          }
+        }
+      }
+      if (villageHint && pool.length > 0) {
+        const sameLi = pool.filter((e) => e.li && e.li === villageHint);
+        if (sameLi.length > 0) pool = sameLi;
+      }
       if (laneQ) {
         const sameLane = pool.filter((e) => e.lane === laneQ);
         if (sameLane.length > 0) pool = sameLane;
