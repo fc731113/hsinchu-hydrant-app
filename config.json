@@ -1,9 +1,9 @@
 {
   "cityCode": "hc",
   "city": "新竹",
-  "appName": "新竹水源查詢",
-  "unitName": "新竹縣市消防水源查詢",
-  "title": "新竹水源查詢",
+  "appName": "新竹消防栓查詢",
+  "unitName": "新竹縣市消防栓查詢",
+  "title": "新竹消防栓查詢",
   "subtitle": "消防栓極速定位系統",
   "version": "v3.1.0-std",
   "updatedAt": "2026/12/09",

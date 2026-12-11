@@ -1,8 +1,8 @@
 {
   "id": "./",
   "scope": "./",
-  "name": "新竹水源查詢",
-  "short_name": "新竹水源",
+  "name": "新竹消防栓查詢",
+  "short_name": "新竹消防栓",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0f172a",
